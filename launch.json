@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🔵 Attach to Wrangler (port 3000)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9229,
+      "sourceMaps": true,
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMapPathOverrides": {
+        "src/*": "${workspaceFolder}/src/*",
+        "/*": "${workspaceFolder}/*"
+      },
+      "skipFiles": [
+        "<node_internals>/**",
+        "**/node_modules/**"
+      ]
+    },
+
+    {
+      "name": "🟢 Build & Debug (port 3000)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMaps": true,
+      "preLaunchTask": "build",
+      "sourceMapPathOverrides": {
+        "src/*": "${workspaceFolder}/src/*"
+      }
+    },
+
+    {
+      "name": "🟡 Vite Dev Server (port 3000)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}",
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "skipFiles": [
+        "<node_internals>/**",
+        "**/node_modules/**"
+      ]
+    }
+  ]
+}
